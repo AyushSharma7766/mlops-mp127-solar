@@ -1,0 +1,28 @@
+# Byte-compiled / optimised
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Data files (tracked by DVC)
+data/raw/train.csv
+data/raw/later.csv
+
+# MLflow artifacts (mlflow.db IS committed)
+mlruns/
+mlartifacts/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Original zip contents
+G149_MP127/

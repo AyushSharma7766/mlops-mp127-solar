@@ -1,0 +1,37 @@
+data:
+  raw_train: data/raw/train.csv
+  raw_later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+
+cleaning:
+  sentinel_column: panel_age_yr
+  sentinel_value: 999
+  unit_mixup_column: sunshine_hours
+  unit_mixup_group: "New Colony"
+  unit_mixup_factor: 60
+  target_typo_threshold: 100
+  target_typo_divisor: 10
+
+model:
+  target: energy_kwh
+  features:
+    - panel_area_m2
+    - sunshine_hours
+    - temp_c
+    - dust_days
+    - panel_age_yr
+    - cloud_cover_pct
+    - roof_type
+    - area
+  test_size: 0.2
+  random_state: 42
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  experiment_name: "mp127_solar"
+  model_name: "mp127_solar_model"
+
+service:
+  model_path: models/model.joblib
+  host: "0.0.0.0"
+  port: 8000
