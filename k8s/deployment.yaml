@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mp127-api
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: mp127-api
+  template:
+    metadata:
+      labels:
+        app: mp127-api
+    spec:
+      containers:
+        - name: mp127-api
+          image: mp127-api:1.0
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

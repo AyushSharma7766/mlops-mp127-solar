@@ -1,0 +1,62 @@
+# MP127 findings --- fill in every value, keep every key.
+# The marking tool reads this file. Write null only where the comment says so.
+# Use the exact column names and group values from your data files.
+
+group_id: "G149"          # your group id, e.g. "G042"
+problem_id: "MP127"
+
+data_issues:
+  # For each of the 7 kinds: present: true or false.
+  # If present is false, leave the other values as null.
+  leaking_column:
+    present: false
+    column: null           # the column that must not be used as a feature
+  unit_mixup:
+    present: true
+    column: "sunshine_hours" # the column recorded in a different unit
+    group_value: "New Colony" # the value of area whose rows are affected
+    factor: 60             # wrong value = right value x factor
+  sentinel_value:
+    present: true
+    column: "panel_age_yr"
+    value: 999             # the special number typed instead of a blank
+    count: 63              # how many rows have it
+  duplicate_rows:
+    present: true
+    count: 53              # number of EXTRA copies (rows you would delete)
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null       # first date with the stuck value, YYYY-MM-DD
+    end_date: null         # last date with the stuck value, YYYY-MM-DD
+  target_typos:
+    present: true
+    count: 15              # rows whose target was typed 10 times too big
+  spelling_variants:
+    present: true
+    column: "roof_type"
+    true_levels: 3         # how many real categories there are after cleaning
+
+tracking:
+  experiment_name: "mp127_solar"
+  best_run_id: "bbcc24266ab247898419fdc1fb39ef44" # the MLflow run id of your v1 model
+  registered_model_name: "mp127_solar_model"
+  champion_version: 2
+
+monitoring:
+  psi:                     # cleaned train.csv vs later.csv, 10 bins
+    panel_area_m2: 4.974049
+    sunshine_hours: 0.026274
+    temp_c: 0.005605
+    dust_days: 0.044819
+    panel_age_yr: 0.091101
+    cloud_cover_pct: 0.045981
+  most_drifted_feature: "panel_area_m2"
+  mae_by_group:            # v1 on later.csv, per value of area
+    'Old City': 2.0527
+    'New Colony': 14.9193
+    'Industrial': 2.2079
+  worst_served_group: "New Colony"
+  mae_v1_on_check: 7.296   # v1 on the last 30% of later.csv (by date)
+  mae_v2_on_check: 4.2502  # v2 on the same rows
+  decision: "promote"      # promote or keep
