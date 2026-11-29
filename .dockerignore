@@ -1,0 +1,15 @@
+.git
+.dvc
+data/
+mlflow.db
+mlruns/
+mlartifacts/
+__pycache__
+*.pyc
+.github
+k8s/
+tests/
+predictions/
+reports/
+.venv
+*.egg-info
